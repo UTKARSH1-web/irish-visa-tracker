@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Irish Visa Decision Tracker</title>
+  <meta name="description" content="Check the latest Irish visa decision lists. Search your application reference number and see approval trends." />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="wrap header-row">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">IE</span>
+        <div class="brand-text">
+          <p class="brand-title">Irish Visa Decision Tracker</p>
+          <p class="brand-sub">Independent tracker &middot; not affiliated with the Government of Ireland</p>
+        </div>
+      </div>
+      <nav class="header-nav">
+        <a href="#lookup">Lookup</a>
+        <a href="#decisions">Recent decisions</a>
+        <a href="#suggest">Suggest</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO / LOOKUP -->
+    <section class="hero" id="lookup">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Weekly decision lists, one search box</p>
+          <h1>Find out what happened to your application &mdash; without scrolling a spreadsheet.</h1>
+          <p class="hero-desc">
+            Enter your visa application reference number below. We check it against the
+            published decision lists so you don't have to open every PDF yourself.
+          </p>
+        </div>
+
+        <form class="lookup-card" id="lookup-form" autocomplete="off">
+          <label for="ref-input">Application reference number</label>
+          <input
+            type="text"
+            id="ref-input"
+            name="reference"
+            placeholder="e.g. D2549871"
+            inputmode="text"
+            required
+          />
+
+          <label for="office-select">Visa office</label>
+          <select id="office-select" name="office">
+            <option value="all">All offices</option>
+            <option value="New Delhi">New Delhi</option>
+          </select>
+
+          <button type="submit">Check decision</button>
+          <p class="lookup-hint">Data comes from the official New Delhi Visa Office list, refreshed daily.</p>
+        </form>
+      </div>
+    </section>
+
+    <!-- STAMP RESULT -->
+    <section class="result-zone" id="result-zone" hidden>
+      <div class="wrap">
+        <div class="result-card" id="result-card">
+          <div class="stamp" id="stamp">PENDING</div>
+          <div class="result-details" id="result-details"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STATS -->
+    <section class="stats" id="stats">
+      <div class="wrap stats-grid">
+        <div class="stat-card">
+          <p class="stat-number" id="stat-total">&mdash;</p>
+          <p class="stat-label">Decisions on file</p>
+        </div>
+        <div class="stat-card">
+          <p class="stat-number" id="stat-approved">&mdash;</p>
+          <p class="stat-label">Approval rate</p>
+        </div>
+        <div class="stat-card">
+          <p class="stat-number" id="stat-updated">&mdash;</p>
+          <p class="stat-label">Last list update</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- DECISIONS TABLE -->
+    <section class="decisions" id="decisions">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Recent decisions</h2>
+          <p>Pulled from the latest published lists across covered offices.</p>
+        </div>
+        <div class="table-wrap">
+          <table id="decisions-table">
+            <thead>
+              <tr>
+                <th>Reference</th>
+                <th>Office</th>
+                <th>Category</th>
+                <th>Status</th>
+                <th>Date</th>
+              </tr>
+            </thead>
+            <tbody id="decisions-body">
+              <!-- filled by js/script.js -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SUGGESTION FORM -->
+    <section class="suggest" id="suggest">
+      <div class="wrap suggest-grid">
+        <div>
+          <h2>Something missing?</h2>
+          <p>Tell us which office or feature you'd like to see tracked next.</p>
+        </div>
+        <form id="suggest-form" class="suggest-card" autocomplete="off">
+          <label for="s-name">Name</label>
+          <input type="text" id="s-name" name="name" placeholder="Your name" required />
+
+          <label for="s-suggestion">Suggestion</label>
+          <textarea id="s-suggestion" name="suggestion" rows="4" placeholder="What should we add or fix?" required></textarea>
+
+          <button type="submit">Send suggestion</button>
+          <p class="form-note" id="suggest-note" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <p>&copy; <span id="year"></span> Irish Visa Decision Tracker. Independent project, not affiliated with the Government of Ireland, INIS, or VFS Global.</p>
+      <p>Data shown here is sample data for demonstration.</p>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

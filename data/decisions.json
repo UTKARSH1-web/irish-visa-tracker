@@ -1,0 +1,28 @@
+{
+  "office": "New Delhi",
+  "sourceUrl": "https://www.ireland.ie/5080/20260826_NDVO_Visa_Decisions.ods",
+  "lastUpdated": "2026-08-27T04:27:24.686Z",
+  "decisions": [
+    {
+      "ref": "Decisionsforperiodfrom01/01/2026to26/08/2026",
+      "office": "New Delhi",
+      "category": "Unspecified",
+      "status": "Pending",
+      "date": ""
+    },
+    {
+      "ref": "Classification:DoJ",
+      "office": "New Delhi",
+      "category": "Unspecified",
+      "status": "Pending",
+      "date": ""
+    },
+    {
+      "ref": "Mission:NewDelhi",
+      "office": "New Delhi",
+      "category": "Unspecified",
+      "status": "Pending",
+      "date": ""
+    }
+  ]
+}

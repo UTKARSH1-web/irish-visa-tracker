@@ -1,0 +1,12 @@
+{
+  "name": "irish-visa-tracker",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "update-decisions": "node scripts/update-decisions.mjs"
+  },
+  "dependencies": {
+    "xlsx": "^0.18.5"
+  }
+}
